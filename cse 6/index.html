@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE Department |University of Barishal</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+/* General */
+body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; scroll-behavior: smooth; color: #333; line-height: 1.6; }
+a { text-decoration: none; }
+h2 { font-weight: 700; }
+
+/* Navbar */
+.navbar { background: #0d1b2a; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.navbar-brand { font-weight: 700; font-size: 1.7rem; color: #fcbf49; }
+.navbar-nav .nav-link { color: #fff; font-weight: 500; margin-left: 15px; transition: 0.3s; }
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: #fcbf49; }
+
+/* Hero Section */
+.hero-section { 
+    position: relative;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: url('var1.png') no-repeat center center/cover;
+    transition: background 0.5s ease-in-out;
+    overflow: hidden;
+}
+
+/* Transparent overlay on top of var1.png */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('var2.png');  /* Adjust 0.4 → 0.2 lighter / 0.7 darker */
+    z-index: 1;
+}
+
+<style>
+
+.hero-section {
+    position: relative;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: url('var1.png') no-repeat center center/cover;
+    overflow: hidden;
+    transition: background 0.5s ease-in-out;
+}
+
+/* Dark transparent overlay */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(13, 27, 42, 0.6);
+    z-index: 1;
+}
+
+/* Hero content stays above overlay */
+.hero-section .hero-content {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    0%   { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+}
+
+.hero-section p {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.7);
+}
+
+.hero-section .btn {
+    background: linear-gradient(90deg, #fcbf49, #f77f00);
+    border: none;
+    color: #0d1b2a;
+    font-weight: 600;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    transition: 0.4s;
+}
+
+.hero-section .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+#about {
+    background: linear-gradient(120deg, #f9f9f9, #e6f0ff);
+    border-radius: 15px;
+    padding: 90px 0;
+}
+
+/* =========================
+   GENERIC SECTION
+========================= */
+.section {
+    padding: 90px 0;
+}
+.section .section-head {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.section .eyebrow {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #f77f00;
+    font-weight: 600;
+}
+.section h2 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #0d1b2a;
+}
+
+/* =========================
+   CARD STYLES
+========================= */
+.card-hover {
+    transition: transform 0.4s, box-shadow 0.4s;
+    border-radius: 15px;
+}
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+}
+.card-hover img {
+    border-radius: 50%;
+    width: 140px; height: 140px;
+    object-fit: cover;
+    margin: auto;
+    margin-bottom: 15px;
+}
+.card-hover h5 {
+    font-weight: 600;
+    color: #0d1b2a;
+    margin-bottom: 5px;
+}
+.card-hover p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-gradient {
+    background: linear-gradient(90deg, #fcbf49, #f77f00);
+    border: none;
+    color: #0d1b2a;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-gradient:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background-color: #0d1b2a;
+    color: #fcbf49;
+    padding: 60px 0;
+}
+footer a {
+    color: #fcbf49;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+footer a:hover {
+    color: #f77f00;
+    text-decoration: none;
+}
+
+/* =========================
+   FORMS
+========================= */
+form input, form textarea {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+form button {
+    border-radius: 50px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 991px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-section h1 { font-size: 2rem; }
+    .hero-section p  { font-size: 1.1rem; }
+}
+
+
+</style>
+</head>
+<body>
+
+
+
+<!-- Professional Navbar with Logo -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top py-3" style="backdrop-filter: blur(10px); background-color: rgba(255,255,255,0.85); box-shadow: 0 2px 15px rgba(0,0,0,0.05); transition: all 0.3s;">
+  <div class="container">
+    <!-- Logo + Brand -->
+    <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" href="#home">
+      <img src="logo.png" alt="CSE Logo" style="height:40px; width:40px; margin-right:10px;">
+      Computer Science and Engineering
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faculty">Faculty</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+        <li class="nav-item"><a class="nav-link" href="#students">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-3">
+          <a href="#apply" class="btn btn-gradient btn-sm text-white rounded-pill">Apply Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Custom CSS for Navbar -->
+<style>
+  /* Navbar link colors */
+  .navbar-nav .nav-link {
+    position: relative;
+    font-weight: 500;
+    margin: 0 0.3rem;
+    color: #1e3a8a;
+    transition: color 0.3s;
+  }
+
+  .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background-color: #3b82f6;
+    transition: width 0.3s;
+  }
+
+  .navbar-nav .nav-link:hover::after,
+  .navbar-nav .nav-link.active::after {
+    width: 100%;
+  }
+
+  .navbar-nav .nav-link:hover {
+    color: #3b82f6;
+  }
+
+  /* CTA Button Gradient */
+  .btn-gradient {
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    border: none;
+    transition: all 0.3s;
+  }
+
+  .btn-gradient:hover {
+    background: linear-gradient(90deg, #3b82f6, #1e3a8a);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59,130,246,0.3);
+  }
+
+  /* Hamburger icon */
+  .navbar-light .navbar-toggler-icon {
+    filter: invert(25%) sepia(60%) saturate(500%) hue-rotate(200deg) brightness(90%);
+    transition: all 0.4s ease-in-out;
+  }
+
+  /* Logo hover animation */
+  .navbar-brand img {
+    transition: transform 0.3s;
+  }
+  .navbar-brand img:hover {
+    transform: scale(1.1);
+  }
+</style>
+
+
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-12 hero-content">
+        <h1 id="hero-title">Computer Science & Engineering</h1>
+        <p id="hero-subtitle"></p>
+        <a href="#about" class="btn btn-gradient btn-lg" id="hero-btn">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section" style="background: #f8f9fa; padding: 100px 0;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      
+      <!-- Text Column (Left) -->
+      <div class="col-lg-6">
+        <span class="eyebrow" style="text-transform: uppercase; letter-spacing: 2px; color: #6a11cb; font-weight: 600;">About Us</span>
+        <h2 class="mb-4" style="font-size: 36px; font-weight: 700; color: #333;">Excellence in Education & Research</h2>
+        <p class="lead mb-3" style="font-size: 18px; line-height: 1.8; color: #555;">
+          The Department of Computer Science and Engineering (CSE) at the University of Barishal was established in 2014.
+        </p>
+        <p style="font-size: 16px; line-height: 1.7; color: #555;">
+          We are dedicated to providing high-quality education in computing, software, and emerging technologies.
+          Our programs foster creativity, innovation, and research in fields like AI, IoT, and cybersecurity.
+        </p>
+        <p style="font-size: 16px; line-height: 1.7; color: #555;">
+          With expert faculty and modern facilities, we prepare students to excel in academia and industry.
+        </p>
+        <p style="font-size: 16px; line-height: 1.7; color: #555;">
+          We aim to build skilled graduates who will contribute to the digital transformation of Bangladesh and beyond.
+        </p>
+        <a href="#contact" class="btn btn-gradient mt-3" style="background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); color: #fff; font-weight: 600; padding: 12px 30px; transition: all 0.3s ease;">
+          Request Prospectus
+        </a>
+      </div>
+
+      <!-- Image Column (Right) -->
+      <div class="col-lg-6 text-center">
+        <img src="var2.png" alt="CSE Department Illustration" class="img-fluid rounded-4 shadow-lg" style="max-height: 500px; width: 100%; object-fit: cover;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Optional CSS for button hover -->
+<style>
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+</style>
+
+<!-- Faculty Section - Modern Style -->
+<section id="faculty" class="section py-5" style="background: #f7f9fc;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow text-uppercase text-muted">Faculty</span>
+      <h2 class="fw-bold">Meet Our Professors</h2>
+      <p class="text-muted">Our distinguished faculty members guide students in research, innovation, and education.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Faculty Card -->
+      <div class="col-md-3">
+        <div class="card faculty-card p-4 text-center border-0 shadow-sm">
+          <div class="faculty-img mb-3">
+            <img src="rahatsir.png" alt="Dr. Rahat Hossain Faisal">
+          </div>
+          <h5 class="fw-bold">Dr. Rahat Hossain Faisal</h5>
+          <p class="text-primary mb-1">Associate Professor & Chairman</p>
+          <p class="small text-muted mb-1">Cell: +8801733977761</p>
+          <p class="small text-muted">Email: rhfaisal@gmail.com</p>
+          <div class="mt-2">
+            <a href="mailto:rhfaisal@bu.ac.bd" class="text-secondary mx-1"><i class="bi bi-envelope-fill"></i></a>
+            <a href="#" class="text-secondary mx-1"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card faculty-card p-4 text-center border-0 shadow-sm">
+          <div class="faculty-img mb-3">
+            <img src="manjur.png" alt="Dr. Md Manjur Ahmed">
+          </div>
+          <h5 class="fw-bold">Dr. Md Manjur Ahmed</h5>
+          <p class="text-primary mb-1">Associate Professor</p>
+          <p class="small text-muted mb-1">Cell: 01851924944</p>
+          <p class="small text-muted">Email: mmahmed@bu.ac.bd</p>
+          <div class="mt-2">
+            <a href="mailto:manjur_39@yahoo.com" class="text-secondary mx-1"><i class="bi bi-envelope-fill"></i></a>
+            <a href="#" class="text-secondary mx-1"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card faculty-card p-4 text-center border-0 shadow-sm">
+          <div class="faculty-img mb-3">
+            <img src="erfan.png" alt="Md. Erfan">
+          </div>
+          <h5 class="fw-bold">Md. Erfan</h5>
+          <p class="text-primary mb-1">Assistant Professor</p>
+          <p class="small text-muted mb-1">Cell: 01799598455</p>
+          <p class="small text-muted">Email: merfan@bu.ac.bd</p>
+          <div class="mt-2">
+            <a href="mailto:merfan@bu.ac.bd" class="text-secondary mx-1"><i class="bi bi-envelope-fill"></i></a>
+            <a href="#" class="text-secondary mx-1"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card faculty-card p-4 text-center border-0 shadow-sm">
+          <div class="faculty-img mb-3">
+            <img src="samsir.png" alt="Md Samsuddoha">
+          </div>
+          <h5 class="fw-bold">Md Samsuddoha</h5>
+          <p class="text-primary mb-1">Assistant Professor</p>
+          <p class="small text-muted mb-1">Cell: +8801737-349075</p>
+          <p class="small text-muted">Email: msamsuddoha@bu.ac.bd</p>
+          <div class="mt-2">
+            <a href="mailto:sams.csebu@gmail.com" class="text-secondary mx-1"><i class="bi bi-envelope-fill"></i></a>
+            <a href="#" class="text-secondary mx-1"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+  .eyebrow {
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+  }
+  .faculty-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 15px;
+  }
+  .faculty-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  .faculty-img img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #3b82f6;
+  }
+  .faculty-card h5 {
+    margin-top: 0.5rem;
+  }
+  .faculty-card p {
+    margin-bottom: 0.25rem;
+  }
+  .faculty-card a:hover {
+    color: #1e3a8a;
+  }
+</style>
+
+
+
+
+<!-- Programs Section -->
+<section id="programs" class="section py-5" style="background: #f8f9fa;">
+  <div class="container text-center">
+    <div class="section-head mb-5">
+      <span class="eyebrow text-uppercase text-muted">Programs</span>
+      <h2 class="fw-bold">Our Courses</h2>
+      <p class="text-muted">Explore our programs designed to equip you with the latest skills in Computer Science & Engineering.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      
+      <!-- B.Sc. Card -->
+      <div class="col-md-4">
+        <div class="card card-hover p-4 shadow-sm border-0 h-100 text-start" 
+             style="transition: transform 0.3s, box-shadow 0.3s;">
+          <i class="bi bi-journal-richtext fs-1 mb-3 text-primary"></i>
+          <h5 class="fw-bold">B.Sc. in CSE</h5>
+          <p>Fundamentals with project-based learning.</p>
+          <ul class="list-unstyled small mb-3">
+            <li>📅 Duration: 4 Years</li>
+            <li>💻 Labs & Projects Included</li>
+            <li>📚 Core Programming Skills</li>
+          </ul>
+          <a href="#apply" class="btn btn-outline-primary btn-sm">Learn More</a>
+        </div>
+      </div>
+
+      <!-- M.Sc. Card -->
+      <div class="col-md-4">
+        <div class="card card-hover p-4 shadow-sm border-0 h-100 text-start" 
+             style="transition: transform 0.3s, box-shadow 0.3s;">
+          <i class="bi bi-mortarboard fs-1 mb-3 text-success"></i>
+          <h5 class="fw-bold">M.Sc. in CSE</h5>
+          <p>Advanced research & thesis options.</p>
+          <ul class="list-unstyled small mb-3">
+            <li>📅 Duration: 2 Years</li>
+            <li>🔬 Research-Oriented Courses</li>
+            <li>📝 Thesis Project</li>
+          </ul>
+          <a href="#apply" class="btn btn-outline-success btn-sm">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Ph.D. Card -->
+      <div class="col-md-4">
+        <div class="card card-hover p-4 shadow-sm border-0 h-100 text-start" 
+             style="transition: transform 0.3s, box-shadow 0.3s;">
+          <i class="bi bi-award fs-1 mb-3 text-warning"></i>
+          <h5 class="fw-bold">Ph.D. in CSE</h5>
+          <p>World-class research under expert guidance.</p>
+          <ul class="list-unstyled small mb-3">
+            <li>📅 Duration: 3-5 Years</li>
+            <li>🌐 International Research Exposure</li>
+            <li>🏆 Publication Opportunities</li>
+          </ul>
+          <a href="#apply" class="btn btn-outline-warning btn-sm">Learn More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Optional CSS for hover effect -->
+<style>
+  .card-hover:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  }
+</style>
+
+<!-- Research Section -->
+<section id="research" class="section py-5" style="background: #f8f9fa;">
+  <div class="container text-center">
+    <div class="section-head mb-5">
+      <span class="eyebrow text-uppercase text-muted">Research</span>
+      <h2 class="fw-bold">Our Research Areas</h2>
+      <p class="text-muted">Pioneering research in modern computing to shape the future of technology.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- AI Card -->
+      <div class="col-md-4">
+        <div class="card card-hover p-4 shadow-sm border-0 h-100 text-start" 
+             style="transition: transform 0.3s, box-shadow 0.3s; background: linear-gradient(135deg, #fceabb, #f8b500);">
+          <i class="bi bi-lightbulb fs-1 mb-3 text-white"></i>
+          <h5 class="fw-bold text-white">Artificial Intelligence</h5>
+          <p class="text-white">Research on machine learning, deep learning, and AI applications.</p>
+          <ul class="list-unstyled small text-white mb-3">
+            <li>🤖 ML & Deep Learning</li>
+            <li>📊 AI in real-world apps</li>
+            <li>🧠 Neural Networks Research</li>
+          </ul>
+          <a href="#ai" class="btn btn-light btn-sm">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Cybersecurity Card -->
+      <div class="col-md-4">
+        <div class="card card-hover p-4 shadow-sm border-0 h-100 text-start" 
+             style="transition: transform 0.3s, box-shadow 0.3s; background: linear-gradient(135deg, #a1c4fd, #0d6efd);">
+          <i class="bi bi-shield-lock fs-1 mb-3 text-white"></i>
+          <h5 class="fw-bold text-white">Cybersecurity</h5>
+          <p class="text-white">Focus on network security, cryptography, and ethical hacking studies.</p>
+          <ul class="list-unstyled small text-white mb-3">
+            <li>🛡️ Network Security</li>
+            <li>🔑 Cryptography Research</li>
+            <li>💻 Ethical Hacking Projects</li>
+          </ul>
+          <a href="#cybersecurity" class="btn btn-light btn-sm">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Data Science & Cloud Card -->
+      <div class="col-md-4">
+        <div class="card card-hover p-4 shadow-sm border-0 h-100 text-start" 
+             style="transition: transform 0.3s, box-shadow 0.3s; background: linear-gradient(135deg, #ff9a9e, #fecfef);">
+          <i class="bi bi-cloud-arrow-up fs-1 mb-3 text-white"></i>
+          <h5 class="fw-bold text-white">Data Science & Cloud</h5>
+          <p class="text-white">Exploring big data analytics, cloud computing, and AI integration.</p>
+          <ul class="list-unstyled small text-white mb-3">
+            <li>☁️ Cloud Computing</li>
+            <li>📈 Big Data Analytics</li>
+            <li>🤝 AI Integration</li>
+          </ul>
+          <a href="#datascience" class="btn btn-light btn-sm">Learn More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Optional CSS for hover effect -->
+<style>
+  .card-hover:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  .eyebrow {
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+  }
+</style>
+
+
+<!-- Students Section - Animated & Professional -->
+<section id="students" class="section py-5 position-relative" style="background: #f0f4f8; overflow: hidden;">
+  <!-- Diagonal Accent Background -->
+  <div style="position:absolute; top:-50px; left:-100px; width:400px; height:400px; background: #ffdd99; transform: rotate(-25deg); opacity:0.2; z-index:0;"></div>
+  <div style="position:absolute; bottom:-60px; right:-120px; width:500px; height:500px; background: #99ccff; transform: rotate(25deg); opacity:0.2; z-index:0;"></div>
+
+  <div class="container position-relative" style="z-index:1;">
+    <div class="text-center mb-5">
+      <span class="eyebrow text-uppercase text-muted">Students</span>
+      <h2 class="fw-bold">Meet Our Talented Students</h2>
+      <p class="text-muted">Celebrating achievements, clubs, and innovative projects by our students.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Achievement Item -->
+      <div class="col-md-10 col-lg-8 mx-auto">
+        <div class="d-flex align-items-center bg-white shadow-sm p-4 rounded-4 card-animate">
+          <div class="flex-shrink-0 me-4">
+            <div class="icon-circle bg-warning text-white fs-2 d-flex align-items-center justify-content-center">
+              <i class="bi bi-award"></i>
+            </div>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-2">Achievements</h5>
+            <p class="mb-1">Students winning national & international coding competitions, hackathons, and awards.</p>
+            <small class="text-muted">🏆 National & International Competitions | 🎖 Awards | 💻 Hackathons</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clubs & Societies Item -->
+      <div class="col-md-10 col-lg-8 mx-auto">
+        <div class="d-flex align-items-center bg-white shadow-sm p-4 rounded-4 card-animate">
+          <div class="flex-shrink-0 me-4">
+            <div class="icon-circle bg-primary text-white fs-2 d-flex align-items-center justify-content-center">
+              <i class="bi bi-people"></i>
+            </div>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-2">Clubs & Societies</h5>
+            <p class="mb-1">Active student clubs in AI, Robotics, Cybersecurity, and Programming for collaboration & skill growth.</p>
+            <small class="text-muted">🤖 AI & Robotics | 💻 Programming | 🛡 Cybersecurity</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Research & Projects Item -->
+      <div class="col-md-10 col-lg-8 mx-auto">
+        <div class="d-flex align-items-center bg-white shadow-sm p-4 rounded-4 card-animate">
+          <div class="flex-shrink-0 me-4">
+            <div class="icon-circle bg-success text-white fs-2 d-flex align-items-center justify-content-center">
+              <i class="bi bi-journal-text"></i>
+            </div>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-2">Research & Projects</h5>
+            <p class="mb-1">Students actively participate in research projects, internships, and innovation programs.</p>
+            <small class="text-muted">📚 Research | 💼 Internships | 🧩 Innovation Challenges</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CSS & Animation -->
+<style>
+  .eyebrow {
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+  }
+  .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+  }
+  .card-animate {
+    transform: translateY(50px);
+    opacity: 0;
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  }
+  .card-animate.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
+
+<!-- JS for Scroll Animation -->
+<script>
+  const cards = document.querySelectorAll('.card-animate');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {threshold:0.2});
+  
+  cards.forEach(card => observer.observe(card));
+</script>
+
+
+<!-- Contact Section -->
+<section id="contact" class="section bg-light">
+  <div class="container">
+    <div class="section-head text-center mb-5">
+      <span class="eyebrow">Contact</span>
+      <h2>Get in Touch</h2>
+    </div>
+
+    <div class="row justify-content-center align-items-start">
+      <!-- Google Map Column -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <div class="map-responsive shadow-sm rounded">
+          <iframe 
+            src="https://www.google.com/maps?q=University+of+Barishal,+Bangladesh&output=embed" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Contact Form Column -->
+      <div class="col-md-6">
+        <form class="p-5 shadow-sm bg-white rounded">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="5" placeholder="Write your message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CSS for responsive map -->
+<style>
+.map-responsive {
+  overflow: hidden;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  position: relative;
+  height: 0;
+}
+.map-responsive iframe {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+@media (min-width: 768px) {
+  .map-responsive {
+    height: 100%; /* full height in column */
+    min-height: 400px;
+    padding-bottom: 0;
+  }
+}
+</style>
+
+<!-- Premium Foreign-Style Footer -->
+<footer class="footer-section py-5" style="background: linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- About -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3">About CSE Dept.</h5>
+        <p>Fostering innovation, research, and academic excellence at Barishal University. Our faculty and students aim for global standards.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon me-2"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon me-2"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="social-icon me-2"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home" class="footer-link">Home</a></li>
+          <li><a href="#about" class="footer-link">About Us</a></li>
+          <li><a href="#faculty" class="footer-link">Faculty</a></li>
+          <li><a href="#programs" class="footer-link">Programs</a></li>
+          <li><a href="#research" class="footer-link">Research</a></li>
+          <li><a href="#students" class="footer-link">Students</a></li>
+        </ul>
+      </div>
+
+      <!-- Highlights -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">Highlights</h5>
+        <div class="row g-3">
+          <div class="col-4 text-center">
+            <div class="highlight-card p-3 shadow-sm">
+              <i class="bi bi-mortarboard-fill fs-2 mb-2 text-warning"></i>
+              <p class="mb-0 fw-bold">500+</p>
+              <small>Students</small>
+            </div>
+          </div>
+          <div class="col-4 text-center">
+            <div class="highlight-card p-3 shadow-sm">
+              <i class="bi bi-journal-bookmark-fill fs-2 mb-2 text-warning"></i>
+              <p class="mb-0 fw-bold">120+</p>
+              <small>Research Papers</small>
+            </div>
+          </div>
+          <div class="col-4 text-center">
+            <div class="highlight-card p-3 shadow-sm">
+              <i class="bi bi-trophy-fill fs-2 mb-2 text-warning"></i>
+              <p class="mb-0 fw-bold">50+</p>
+              <small>Awards</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact & Newsletter -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3">Contact & Newsletter</h5>
+        <p class="mb-1"><i class="bi bi-geo-alt-fill me-2"></i>Barishal University, Bangladesh</p>
+        <p class="mb-1"><i class="bi bi-telephone-fill me-2"></i>+880 1733-977761</p>
+        <p class="mb-1"><i class="bi bi-envelope-fill me-2"></i>cse@bu.ac.bd</p>
+        <div class="mt-2">
+          <input type="email" placeholder="Subscribe..." class="form-control form-control-sm mb-2 footer-input">
+          <button class="btn btn-sm btn-warning w-100 text-dark fw-bold">Subscribe</button>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+    <p class="mb-0 text-center">&copy; 2025 Computer Science & Engineering Department, Barishal University. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Footer CSS -->
+<style>
+.footer-link {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-link:hover {
+  color: #ffd700;
+}
+.social-icon {
+  color: #fff;
+  font-size: 1.4rem;
+  transition: color 0.3s, transform 0.3s;
+}
+.social-icon:hover {
+  color: #ffd700;
+  transform: scale(1.2);
+}
+.footer-input {
+  border-radius: 20px;
+  padding: 0.25rem 1rem;
+}
+.highlight-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.highlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+</style>
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Hero Section JS -->
+<script>
+  // Typing Effect for Subtitle
+  const subtitle = document.getElementById('hero-subtitle');
+  const text = "Barishal University — Leading Education, Research & Innovation";
+  let index = 0;
+
+  function typeEffect() {
+    if (index < text.length) {
+      subtitle.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeEffect, 50);
+    }
+  }
+  subtitle.innerHTML = "";
+  typeEffect();
+
+  // Animate Hero Button
+  const btn = document.getElementById('hero-btn');
+  btn.addEventListener('mouseover', () => {
+    btn.style.transform = 'scale(1.1)';
+  });
+  btn.addEventListener('mouseout', () => {
+    btn.style.transform = 'scale(1)';
+  });
+</script>
+
+</body>
+</html>
